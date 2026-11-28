@@ -16,6 +16,7 @@
 | `providers.tf` | Terraform and Google provider versions, provider config |
 | `variables.tf` | Inputs: project, region, zone, cluster name, labels |
 | `main.tf` | The GKE API, the cluster and the node pool, with each intentional misconfiguration marked `# MISCONFIG:` |
+| `outputs.tf` | Cluster name, location, endpoint and a `get-credentials` command |
 
 Grep for `MISCONFIG` to get the list of planted findings the scanner should catch. Settings left out on purpose (private cluster, authorized networks, Workload Identity) are listed under `INTENTIONALLY OMITTED` in `main.tf`.
 
