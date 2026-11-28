@@ -1,0 +1,21 @@
+# Terraform state can contain sensitive values. Never commit it.
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local provider cache and plan files
+.terraform/
+*.tfplan
+tfplan
+
+# Variable files can hold project IDs and secrets
+*.tfvars
+*.tfvars.json
+!example.tfvars
+
+# Credentials of any kind
+*.json.key
+*credentials*.json
+*.pem
+.env
