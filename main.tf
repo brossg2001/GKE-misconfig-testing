@@ -32,9 +32,10 @@ resource "google_container_cluster" "vulnerable_gke" {
   logging_service    = "none"
   monitoring_service = "none"
 
-  # MISCONFIG: No managed release channel (also required to allow auto_upgrade = false)
+  # CHANGED: new GKE customers can no longer opt out of release channels (the API
+  # returns 400), so "no release channel" is no longer a plantable finding.
   release_channel {
-    channel = "UNSPECIFIED"
+    channel = "REGULAR"
   }
 
   # MISCONFIG: Binary Authorization disabled (uses modern evaluation_mode attribute)
@@ -77,10 +78,11 @@ resource "google_container_node_pool" "vulnerable_nodes" {
   cluster    = google_container_cluster.vulnerable_gke.name
   node_count = 1
 
-  # MISCONFIG: Auto-repair and auto-upgrade disabled
+  # MISCONFIG: Auto-repair disabled. Auto-upgrade must stay on: node pools on a
+  # release channel cannot disable it.
   management {
     auto_repair  = false
-    auto_upgrade = false
+    auto_upgrade = true
   }
 
   node_config {
